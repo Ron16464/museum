@@ -1,0 +1,20 @@
+{
+  "admin_slug": "/Admin4Museum",
+  "auth_system": "Supabase SSR",
+  "login_page": "/login",
+  "middleware_file": "src/proxy.ts",
+  "default_admin_user": {
+    "email": "admin@museum.com",
+    "password_initial": "password123"
+  },
+  "supabase_config_local": {
+    "url": "http://localhost:54321",
+    "notes": "Ensure production environment variables are updated for deployment."
+  },
+  "deployment_checks": [
+    "Verify NEXT_PUBLIC_SUPABASE_URL is set to the production URL",
+    "Verify NEXT_PUBLIC_SUPABASE_ANON_KEY is set to the production key",
+    "Verify SUPABASE_SERVICE_ROLE_KEY is set to the production role key",
+    "Ensure proxy.ts is correctly exporting the proxy function"
+  ]
+}

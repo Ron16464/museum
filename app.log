@@ -1,0 +1,227 @@
+
+> temp_app@0.1.0 dev
+> next dev
+
+   ▲ Next.js 16.0.7 (Turbopack)
+   - Local:         http://localhost:3000
+   - Network:       http://172.21.243.71:3000
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 2.5s
+>>> Proxy called for: /login
+[Middleware] Path: /login, User: none
+ ○ Compiling /login ...
+ GET /login 200 in 15.6s (compile: 6.6s, proxy.ts: 541ms, render: 8.4s)
+ ✓ Compiled in 266ms
+ ✓ Compiled in 129ms
+ ✓ Compiled in 134ms
+ GET /login 200 in 608ms (compile: 253ms, proxy.ts: 95ms, render: 260ms)
+ ⨯ ./src/app/(admin)/Admin4Museum/layout.tsx:4:10
+Ecmascript file had an error
+[0m [90m 2 |[39m [36mimport[39m { [33mLayoutDashboard[39m[33m,[39m [33mUpload[39m[33m,[39m [33mSettings[39m[33m,[39m [33mPalette[39m[33m,[39m [33mUsers[39m[33m,[39m [33mGlobe[39m[33m,[39m [33mLogOut[39m } [36mfrom[39m [32m"lucide-react"[39m[33m;[39m
+ [90m 3 |[39m [36mimport[39m { supabase } [36mfrom[39m [32m"@/lib/supabase/client"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 4 |[39m [36mimport[39m { useRouter } [36mfrom[39m [32m"next/navigation"[39m[33m;[39m
+ [90m   |[39m          [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 5 |[39m
+ [90m 6 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mAdminLayout[39m({
+ [90m 7 |[39m   children[33m,[39m[0m
+
+You're importing a component that needs `useRouter`. This React Hook only works in a Client Component. To fix, mark the file (or its parent) with the `"use client"` directive.
+
+ Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client
+
+
+
+
+ GET /Admin4Museum 500 in 3.5s (compile: 3.2s, proxy.ts: 212ms, render: 159ms)
+ ⨯ ./src/app/(admin)/Admin4Museum/layout.tsx:4:10
+Ecmascript file had an error
+[0m [90m 2 |[39m [36mimport[39m { [33mLayoutDashboard[39m[33m,[39m [33mUpload[39m[33m,[39m [33mSettings[39m[33m,[39m [33mPalette[39m[33m,[39m [33mUsers[39m[33m,[39m [33mGlobe[39m[33m,[39m [33mLogOut[39m } [36mfrom[39m [32m"lucide-react"[39m[33m;[39m
+ [90m 3 |[39m [36mimport[39m { supabase } [36mfrom[39m [32m"@/lib/supabase/client"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 4 |[39m [36mimport[39m { useRouter } [36mfrom[39m [32m"next/navigation"[39m[33m;[39m
+ [90m   |[39m          [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 5 |[39m
+ [90m 6 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mAdminLayout[39m({
+ [90m 7 |[39m   children[33m,[39m[0m
+
+You're importing a component that needs `useRouter`. This React Hook only works in a Client Component. To fix, mark the file (or its parent) with the `"use client"` directive.
+
+ Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client
+
+
+
+
+ GET /Admin4Museum 500 in 176ms (compile: 10ms, proxy.ts: 146ms, render: 19ms)
+ ⨯ ./src/app/(admin)/Admin4Museum/layout.tsx:4:10
+Ecmascript file had an error
+[0m [90m 2 |[39m [36mimport[39m { [33mLayoutDashboard[39m[33m,[39m [33mUpload[39m[33m,[39m [33mSettings[39m[33m,[39m [33mPalette[39m[33m,[39m [33mUsers[39m[33m,[39m [33mGlobe[39m[33m,[39m [33mLogOut[39m } [36mfrom[39m [32m"lucide-react"[39m[33m;[39m
+ [90m 3 |[39m [36mimport[39m { supabase } [36mfrom[39m [32m"@/lib/supabase/client"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 4 |[39m [36mimport[39m { useRouter } [36mfrom[39m [32m"next/navigation"[39m[33m;[39m
+ [90m   |[39m          [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 5 |[39m
+ [90m 6 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mAdminLayout[39m({
+ [90m 7 |[39m   children[33m,[39m[0m
+
+You're importing a component that needs `useRouter`. This React Hook only works in a Client Component. To fix, mark the file (or its parent) with the `"use client"` directive.
+
+ Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client
+
+
+
+
+ GET /Admin4Museum 500 in 154ms (compile: 20ms, proxy.ts: 122ms, render: 13ms)
+ ✓ Compiled in 628ms
+ GET /Admin4Museum 200 in 987ms (compile: 626ms, proxy.ts: 134ms, render: 227ms)
+ GET /paul-czanne/czannes-tranquil-landscape-painting 200 in 1989ms (compile: 1597ms, proxy.ts: 87ms, render: 305ms)
+ GET / 200 in 1702ms (compile: 949ms, proxy.ts: 69ms, render: 684ms)
+ GET /Admin4Museum/ingest 200 in 721ms (compile: 629ms, proxy.ts: 66ms, render: 25ms)
+ GET /api/movements 200 in 1331ms (compile: 1006ms, proxy.ts: 219ms, render: 106ms)
+ GET /api/artists 200 in 1341ms (compile: 1053ms, proxy.ts: 200ms, render: 88ms)
+ GET /api/artworks 200 in 1385ms (compile: 1113ms, proxy.ts: 200ms, render: 72ms)
+ GET /api/artists 200 in 425ms (compile: 25ms, proxy.ts: 367ms, render: 33ms)
+ GET /api/artworks 200 in 414ms (compile: 28ms, proxy.ts: 350ms, render: 37ms)
+ GET /api/movements 200 in 448ms (compile: 33ms, proxy.ts: 383ms, render: 32ms)
+ GET /Admin4Museum/artworks/416db236-22ff-4a00-9762-d845194f5062/edit 200 in 3.0s (compile: 2.2s, proxy.ts: 824ms, render: 29ms)
+ GET /api/artworks/416db236-22ff-4a00-9762-d845194f5062 200 in 1004ms (compile: 907ms, proxy.ts: 80ms, render: 17ms)
+ GET /api/artworks/416db236-22ff-4a00-9762-d845194f5062 200 in 100ms (compile: 28ms, proxy.ts: 63ms, render: 9ms)
+ POST /api/set-featured-image 200 in 389ms (compile: 199ms, proxy.ts: 160ms, render: 30ms)
+ GET /api/artworks 200 in 211ms (compile: 9ms, proxy.ts: 154ms, render: 49ms)
+ GET /api/movements 200 in 209ms (compile: 9ms, proxy.ts: 169ms, render: 31ms)
+ GET /api/artists 200 in 228ms (compile: 4ms, proxy.ts: 192ms, render: 31ms)
+ GET /api/artworks 200 in 229ms (compile: 8ms, proxy.ts: 186ms, render: 35ms)
+ GET /api/artists 200 in 264ms (compile: 10ms, proxy.ts: 218ms, render: 36ms)
+ GET /api/movements 200 in 284ms (compile: 14ms, proxy.ts: 255ms, render: 16ms)
+ GET / 200 in 865ms (compile: 3ms, proxy.ts: 70ms, render: 791ms)
+ GET / 200 in 691ms (compile: 4ms, proxy.ts: 62ms, render: 625ms)
+ GET /artists/edgar-degas 200 in 1421ms (compile: 1261ms, proxy.ts: 90ms, render: 71ms)
+ GET /artists 200 in 668ms (compile: 534ms, proxy.ts: 87ms, render: 47ms)
+ GET /artists 200 in 170ms (compile: 3ms, proxy.ts: 75ms, render: 92ms)
+ GET /artists/edgar-degas 200 in 239ms (compile: 35ms, proxy.ts: 116ms, render: 89ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 238ms (compile: 43ms, proxy.ts: 92ms, render: 103ms)
+ GET /Admin4Museum/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d/edit 200 in 147ms (compile: 31ms, proxy.ts: 63ms, render: 53ms)
+ GET /api/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d 200 in 194ms (compile: 30ms, proxy.ts: 143ms, render: 21ms)
+ GET /api/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d 200 in 136ms (compile: 14ms, proxy.ts: 108ms, render: 14ms)
+ POST /api/set-featured-image 200 in 206ms (compile: 12ms, proxy.ts: 162ms, render: 31ms)
+PATCH Artwork Request body: {
+  title: 'Edgar Degas Ballerinas - Impressionist Masterpiece',
+  artist_name: 'Edgar Degas',
+  movement_name: 'Impressionism',
+  year: 1890,
+  description: "This artwork features ballerinas in a rehearsal environment, showcasing Degas's fascination with movement and the ballet's aesthetic.",
+  provenance: "Part of the collection of the Musée d'Orsay, Paris.",
+  medium: '',
+  dimensions: '',
+  location: '',
+  seo_title: 'Edgar Degas Ballerinas - Impressionist Masterpiece',
+  seo_description: "Explore Edgar Degas's iconic painting of ballerinas, capturing the grace and dynamic beauty of the ballet in a stunning impressionistic style.",
+  image_alt: 'Ballet dancers rehearsing, artwork by Edgar Degas',
+  artist_id: '33f27ed7-7c8b-4303-aaf8-9ce620ebf990',
+  movement_id: '095da7a9-6a7e-4551-9d01-9a46bf5a8b12',
+  image_url: 'http://127.0.0.1:54321/storage/v1/object/public/artworks/1765727748823-A-Group-of-Dancers-.jpg'
+}
+ PATCH /api/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d 200 in 237ms (compile: 65ms, proxy.ts: 108ms, render: 63ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 481ms (compile: 57ms, proxy.ts: 148ms, render: 277ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 291ms (compile: 8ms, proxy.ts: 101ms, render: 182ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 473ms (compile: 47ms, proxy.ts: 164ms, render: 261ms)
+ GET /artists/edgar-degas 200 in 164ms (compile: 30ms, proxy.ts: 72ms, render: 63ms)
+ GET /Admin4Museum/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d/edit 200 in 458ms (compile: 52ms, proxy.ts: 89ms, render: 317ms)
+ GET /api/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d 200 in 184ms (compile: 32ms, proxy.ts: 136ms, render: 16ms)
+ POST /api/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d/tidy 200 in 4.9s (compile: 2.1s, proxy.ts: 79ms, render: 2.7s)
+PATCH Artwork Request body: {
+  title: 'Ballerinas',
+  artist_name: 'Edgar Degas',
+  movement_name: 'Impressionism',
+  year: 1890,
+  description: "This artwork features ballerinas in a rehearsal environment, showcasing Degas's fascination with movement and the ballet's aesthetic.",
+  provenance: "Part of the collection of the Musée d'Orsay, Paris.",
+  medium: 'Impressionist',
+  dimensions: '',
+  location: '',
+  seo_title: 'Edgar Degas Ballerinas - Impressionist Masterpiece',
+  seo_description: "Explore Edgar Degas's iconic painting of ballerinas, capturing the grace and dynamic beauty of the ballet in a stunning impressionistic style.",
+  image_alt: 'Ballet dancers rehearsing, artwork by Edgar Degas',
+  artist_id: '33f27ed7-7c8b-4303-aaf8-9ce620ebf990',
+  movement_id: '095da7a9-6a7e-4551-9d01-9a46bf5a8b12',
+  image_url: 'http://127.0.0.1:54321/storage/v1/object/public/artworks/1765727748823-A-Group-of-Dancers-.jpg'
+}
+ PATCH /api/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d 200 in 255ms (compile: 31ms, proxy.ts: 100ms, render: 123ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 677ms (compile: 49ms, proxy.ts: 83ms, render: 545ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 404ms (compile: 14ms, proxy.ts: 169ms, render: 221ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 267ms (compile: 4ms, proxy.ts: 101ms, render: 162ms)
+ GET /artists/edgar-degas 200 in 303ms (compile: 36ms, proxy.ts: 74ms, render: 193ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 193ms (compile: 33ms, proxy.ts: 63ms, render: 96ms)
+ GET /Admin4Museum/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d/edit 200 in 194ms (compile: 37ms, proxy.ts: 78ms, render: 79ms)
+ GET /api/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d 200 in 276ms (compile: 107ms, proxy.ts: 138ms, render: 31ms)
+PATCH Artwork Request body: {
+  title: 'Ballerinas',
+  artist_name: 'Edgar Degas',
+  movement_name: 'Impressionism',
+  year: 1890,
+  description: "This artwork features ballerinas in a rehearsal environment, showcasing Degas's fascination with movement and the ballet's aesthetic.",
+  provenance: "Part of the collection of the Musée d'Orsay, Paris.",
+  medium: '',
+  dimensions: '',
+  location: '',
+  seo_title: 'Edgar Degas Ballerinas - Impressionist Masterpiece',
+  seo_description: "Explore Edgar Degas's iconic painting of ballerinas, capturing the grace and dynamic beauty of the ballet in a stunning impressionistic style.",
+  image_alt: 'Ballet dancers rehearsing, artwork by Edgar Degas',
+  artist_id: '33f27ed7-7c8b-4303-aaf8-9ce620ebf990',
+  movement_id: '095da7a9-6a7e-4551-9d01-9a46bf5a8b12',
+  image_url: 'http://127.0.0.1:54321/storage/v1/object/public/artworks/1765727748823-A-Group-of-Dancers-.jpg'
+}
+ PATCH /api/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d 200 in 166ms (compile: 30ms, proxy.ts: 84ms, render: 51ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 531ms (compile: 39ms, proxy.ts: 138ms, render: 354ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 740ms (compile: 31ms, proxy.ts: 246ms, render: 463ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 662ms (compile: 25ms, proxy.ts: 304ms, render: 333ms)
+ GET /artworks/a9e94858-27ab-4b7d-bbe5-dc6a9c8eb2ef 200 in 175ms (compile: 37ms, proxy.ts: 90ms, render: 48ms)
+ GET / 200 in 454ms (compile: 10ms, proxy.ts: 72ms, render: 371ms)
+ GET /Admin4Museum/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d/edit 200 in 310ms (compile: 42ms, proxy.ts: 165ms, render: 103ms)
+ GET /api/artworks/5f1bd365-b0d3-40ff-9527-814ce3398d2d 200 in 171ms (compile: 43ms, proxy.ts: 97ms, render: 31ms)
+ GET /Admin4Museum/ingest 200 in 114ms (compile: 8ms, proxy.ts: 85ms, render: 21ms)
+ GET /api/artworks 200 in 202ms (compile: 7ms, proxy.ts: 168ms, render: 27ms)
+ GET /api/movements 200 in 243ms (compile: 5ms, proxy.ts: 192ms, render: 46ms)
+ GET /api/artists 200 in 267ms (compile: 19ms, proxy.ts: 216ms, render: 32ms)
+ GET /api/artworks 200 in 223ms (compile: 10ms, proxy.ts: 191ms, render: 22ms)
+ GET /api/movements 200 in 347ms (compile: 12ms, proxy.ts: 268ms, render: 68ms)
+ GET /api/artists 200 in 344ms (compile: 9ms, proxy.ts: 237ms, render: 98ms)
+ GET /Admin4Museum/artworks/0c7def35-9626-4913-af4f-97d0b15a587b/edit 200 in 229ms (compile: 59ms, proxy.ts: 71ms, render: 99ms)
+ GET /api/artworks/0c7def35-9626-4913-af4f-97d0b15a587b 200 in 149ms (compile: 37ms, proxy.ts: 97ms, render: 15ms)
+ GET /api/artworks/0c7def35-9626-4913-af4f-97d0b15a587b 200 in 124ms (compile: 8ms, proxy.ts: 99ms, render: 17ms)
+ POST /api/artworks/0c7def35-9626-4913-af4f-97d0b15a587b/analyze 200 in 6.6s (compile: 1320ms, proxy.ts: 68ms, render: 5.2s)
+ POST /api/artworks/0c7def35-9626-4913-af4f-97d0b15a587b/tidy 200 in 1636ms (compile: 36ms, proxy.ts: 104ms, render: 1496ms)
+PATCH Artwork Request body: {
+  title: 'Ballet Dancers',
+  artist_name: 'Edgar Degas',
+  movement_name: 'Impressionism',
+  year: 1890,
+  description: "This artwork depicts ballet dancers preparing for their performance, showcasing Degas's interest in movement and light.",
+  provenance: "Part of the collection at the Musée d'Orsay, Paris.",
+  medium: 'Pastel on paper',
+  dimensions: '60x90cm',
+  location: "Musée d'Orsay, Paris",
+  seo_title: 'Edgar Degas Ballet Dancers Artwork',
+  seo_description: "Explore Edgar Degas's captivating pastel artwork of ballet dancers preparing, a hallmark of Impressionism.",
+  image_alt: 'Pastel artwork of ballet dancers by Edgar Degas',
+  artist_id: '33f27ed7-7c8b-4303-aaf8-9ce620ebf990',
+  movement_id: '095da7a9-6a7e-4551-9d01-9a46bf5a8b12',
+  image_url: 'http://127.0.0.1:54321/storage/v1/object/public/artworks/1765727755726-A-study-of-a-dancer-.jpg'
+}
+ PATCH /api/artworks/0c7def35-9626-4913-af4f-97d0b15a587b 200 in 236ms (compile: 33ms, proxy.ts: 65ms, render: 138ms)
+ GET /edgar-degas/edgar-degas-ballet-dancers-artwork 200 in 1128ms (compile: 101ms, proxy.ts: 142ms, render: 884ms)
+ GET /edgar-degas/edgar-degas-ballet-dancers-artwork 200 in 773ms (compile: 81ms, proxy.ts: 378ms, render: 314ms)
+ GET /edgar-degas/edgar-degas-ballet-dancers-artwork 200 in 326ms (compile: 10ms, proxy.ts: 116ms, render: 200ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 294ms (compile: 33ms, proxy.ts: 93ms, render: 168ms)
+ GET /artists/edgar-degas 200 in 168ms (compile: 36ms, proxy.ts: 75ms, render: 57ms)
+ ⚠ Found a change in next.config.ts. Restarting the server to apply the changes...
+   ▲ Next.js 16.0.7 (Turbopack)
+   - Local:         http://localhost:3000
+   - Network:       http://172.21.243.71:3000
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 2.5s
+ ○ Compiling /artists/[slug] ...
+ GET /edgar-degas/edgar-degas-ballet-dancers-artwork 200 in 9.4s (compile: 7.9s, proxy.ts: 516ms, render: 956ms)
+ GET /artists/edgar-degas 200 in 9.2s (compile: 8.3s, proxy.ts: 318ms, render: 568ms)
+ GET /edgar-degas/edgar-degas-ballerinas-impressionist-masterpiece 200 in 285ms (compile: 34ms, proxy.ts: 103ms, render: 148ms)
