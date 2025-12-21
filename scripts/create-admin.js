@@ -1,9 +1,19 @@
 const { createClient } = require('@supabase/supabase-js');
-const fs = require('fs');
+let supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+let serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-const envFile = fs.readFileSync('.env.local', 'utf8');
-const supabaseUrl = envFile.split('\n').find(l => l.startsWith('NEXT_PUBLIC_SUPABASE_URL='))?.split('=')[1]?.trim();
-const serviceKey = envFile.split('\n').find(l => l.startsWith('SUPABASE_SERVICE_ROLE_KEY='))?.split('=')[1]?.trim();
+if (!supabaseUrl || !serviceKey) {
+  try {
+    const fs = require('fs');
+    if (fs.existsSync('.env.local')) {
+      const envFile = fs.readFileSync('.env.local', 'utf8');
+      supabaseUrl = supabaseUrl || envFile.split('\n').find(l => l.startsWith('NEXT_PUBLIC_SUPABASE_URL='))?.split('=')[1]?.trim();
+      serviceKey = serviceKey || envFile.split('\n').find(l => l.startsWith('SUPABASE_SERVICE_ROLE_KEY='))?.split('=')[1]?.trim();
+    }
+  } catch (e) {
+    // Ignore error if fs fails
+  }
+}
 
 const supabase = createClient(supabaseUrl, serviceKey, {
   auth: {
