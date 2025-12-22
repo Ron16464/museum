@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase/client';
+import { getSupabaseAdmin } from '@/lib/supabase/admin';
+
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
+    const supabase = getSupabaseAdmin();
     try {
         const { type, id, imageUrl } = await req.json();
 
