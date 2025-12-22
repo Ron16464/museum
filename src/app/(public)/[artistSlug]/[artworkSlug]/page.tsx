@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
 import { ArtworkDetailClient } from '@/components/public/ArtworkDetailClient';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function ArtworkDetailPage({ params }: { params: Promise<{ artistSlug: string, artworkSlug: string }> }) {
   const { artistSlug, artworkSlug } = await params;

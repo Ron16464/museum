@@ -1,11 +1,14 @@
 
-import { supabase } from "@/lib/supabase";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { notFound } from "next/navigation";
 
+export const dynamic = 'force-dynamic';
+
 // Generate static params for all artists
 export async function generateStaticParams() {
+  const supabase = getSupabaseAdmin();
   const { data: artists } = await supabase.from("artists").select("name");
   
   if (!artists) return [];
@@ -16,6 +19,7 @@ export async function generateStaticParams() {
 }
 
 export default async function ArtistPage({ params: paramsPromise }: { params: Promise<{ name: string }> }) {
+    const supabase = getSupabaseAdmin();
     const params = await paramsPromise;
     const name = decodeURIComponent(params.name);
     const displayTitle = name;

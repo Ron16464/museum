@@ -1,7 +1,7 @@
 import { getArtists } from '@/lib/api';
 import { ArtistsList } from '@/components/public/ArtistsList';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function ArtistsPage() {
   const artists = await getArtists();

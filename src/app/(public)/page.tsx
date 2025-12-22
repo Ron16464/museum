@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { getFeaturedArtworks, getArtists, getMovements, getArtworks } from "@/lib/api";
+
+export const dynamic = 'force-dynamic';
 import { Carousel } from "@/components/ui/carousel";
 import { HeroCarousel } from "@/components/public/HeroCarousel";
 import sharp from 'sharp';

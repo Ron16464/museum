@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase/client';
+import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { getImage } from '@/lib/imageMapping';
 
 export type Artist = {
@@ -73,6 +73,7 @@ function resolveImage(dbUrl: string | null | undefined, fallbackKey: string): st
 // --- Artists ---
 
 export async function getArtists(): Promise<Artist[]> {
+  const supabase = getSupabaseAdmin();
   const { data, error } = await supabase
     .from('artists')
     .select(`
@@ -97,6 +98,7 @@ export async function getArtists(): Promise<Artist[]> {
 }
 
 export async function getArtist(id: string): Promise<Artist | null> {
+  const supabase = getSupabaseAdmin();
   const { data, error } = await supabase
     .from('artists')
     .select('*')
@@ -116,6 +118,7 @@ export async function getArtist(id: string): Promise<Artist | null> {
 // --- Movements ---
 
 export async function getMovements(): Promise<Movement[]> {
+  const supabase = getSupabaseAdmin();
   const { data, error } = await supabase
     .from('movements')
     .select(`
@@ -142,6 +145,7 @@ export async function getMovements(): Promise<Movement[]> {
 }
 
 export async function getMovement(id: string): Promise<Movement | null> {
+  const supabase = getSupabaseAdmin();
   const { data, error } = await supabase
     .from('movements')
     .select('*')
@@ -163,6 +167,7 @@ export async function getMovement(id: string): Promise<Movement | null> {
 // --- Artworks ---
 
 export async function getArtworks(): Promise<Artwork[]> {
+  const supabase = getSupabaseAdmin();
   const { data, error } = await supabase
     .from('artworks')
     .select(`
@@ -186,6 +191,7 @@ export async function getArtworks(): Promise<Artwork[]> {
 }
 
 export async function getFeaturedArtworks(): Promise<Artwork[]> {
+  const supabase = getSupabaseAdmin();
   // Logic: either explicitly featured or just latest
   const { data, error } = await supabase
     .from('artworks')
@@ -211,6 +217,7 @@ export async function getFeaturedArtworks(): Promise<Artwork[]> {
 }
 
 export async function getArtwork(id: string): Promise<Artwork | null> {
+  const supabase = getSupabaseAdmin();
   const { data, error } = await supabase
     .from('artworks')
     .select(`
@@ -232,7 +239,8 @@ export async function getArtwork(id: string): Promise<Artwork | null> {
 }
 
 export async function getArtworksByArtist(artistId: string): Promise<Artwork[]> {
-    const { data, error } = await supabase
+  const supabase = getSupabaseAdmin();
+  const { data, error } = await supabase
     .from('artworks')
     .select(`
       *,
@@ -252,7 +260,8 @@ export async function getArtworksByArtist(artistId: string): Promise<Artwork[]> 
 }
 
 export async function getArtworksByMovement(movementId: string): Promise<Artwork[]> {
-    const { data, error } = await supabase
+  const supabase = getSupabaseAdmin();
+  const { data, error } = await supabase
     .from('artworks')
     .select(`
       *,
@@ -274,6 +283,7 @@ export async function getArtworksByMovement(movementId: string): Promise<Artwork
 // --- Slugs ---
 
 export async function getArtistBySlug(slug: string): Promise<Artist | null> {
+  const supabase = getSupabaseAdmin();
   const { data, error } = await supabase
     .from('artists')
     .select('*')
@@ -291,6 +301,7 @@ export async function getArtistBySlug(slug: string): Promise<Artist | null> {
 }
 
 export async function getMovementBySlug(slug: string): Promise<Movement | null> {
+  const supabase = getSupabaseAdmin();
   const { data, error } = await supabase
     .from('movements')
     .select('*')
@@ -310,7 +321,8 @@ export async function getMovementBySlug(slug: string): Promise<Movement | null> 
 }
 
 export async function getArtworkBySlug(slug: string): Promise<Artwork | null> {
-   const { data, error } = await supabase
+  const supabase = getSupabaseAdmin();
+  const { data, error } = await supabase
     .from('artworks')
     .select(`
       *,
@@ -331,6 +343,7 @@ export async function getArtworkBySlug(slug: string): Promise<Artwork | null> {
 }
 
 export const getRelatedArtworks = async (artworkId: string, limit: number = 3): Promise<Artwork[]> => {
+    const supabase = getSupabaseAdmin();
     const artwork = await getArtwork(artworkId);
     if (!artwork) return [];
     

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function MovementDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

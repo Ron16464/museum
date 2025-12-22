@@ -1,7 +1,7 @@
 import { getMovements } from '@/lib/api';
 import { MovementsList } from '@/components/public/MovementsList';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function MovementsPage() {
   const movements = await getMovements();

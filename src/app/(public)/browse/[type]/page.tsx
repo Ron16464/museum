@@ -1,11 +1,14 @@
 
-import { supabase } from "@/lib/supabase";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import Link from "next/link";
+
+export const dynamic = 'force-dynamic';
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { notFound } from "next/navigation";
 
 // Generate static params for all movements
 export async function generateStaticParams() {
+  const supabase = getSupabaseAdmin();
   const { data: movements } = await supabase.from("movements").select("name");
   
   if (!movements) return [];
@@ -16,6 +19,7 @@ export async function generateStaticParams() {
 }
 
 export default async function BrowsePage({ params: paramsPromise }: { params: Promise<{ type: string }> }) {
+    const supabase = getSupabaseAdmin();
     const params = await paramsPromise;
     const type = decodeURIComponent(params.type);
     const displayTitle = type.charAt(0).toUpperCase() + type.slice(1);
