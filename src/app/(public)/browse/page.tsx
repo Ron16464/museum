@@ -1,9 +1,10 @@
-import { supabase } from "@/lib/supabase/client";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { GalleryGrid } from "@/components/public/GalleryGrid";
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function BrowsePage() {
+  const supabase = getSupabaseAdmin();
   const { data: artworks } = await supabase
     .from("artworks")
     .select("id, title, image_url, description, movements(name), artists(name)");

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { LayoutDashboard, Upload, Settings, Palette, Users, Globe, LogOut } from "lucide-react";
-import { supabase } from "@/lib/supabase/client";
+import { getSupabaseBrowser } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
 export default function AdminLayout({
@@ -11,6 +11,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+  const supabase = getSupabaseBrowser();
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
