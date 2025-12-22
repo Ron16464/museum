@@ -6,18 +6,6 @@ export const dynamic = 'force-dynamic';
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { notFound } from "next/navigation";
 
-// Generate static params for all movements
-export async function generateStaticParams() {
-  const supabase = getSupabaseAdmin();
-  const { data: movements } = await supabase.from("movements").select("name");
-  
-  if (!movements) return [];
-
-  return movements.map((m: { name: string }) => ({
-    type: m.name,
-  }));
-}
-
 export default async function BrowsePage({ params: paramsPromise }: { params: Promise<{ type: string }> }) {
     const supabase = getSupabaseAdmin();
     const params = await paramsPromise;

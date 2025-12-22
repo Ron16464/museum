@@ -6,18 +6,6 @@ import { notFound } from "next/navigation";
 
 export const dynamic = 'force-dynamic';
 
-// Generate static params for all artists
-export async function generateStaticParams() {
-  const supabase = getSupabaseAdmin();
-  const { data: artists } = await supabase.from("artists").select("name");
-  
-  if (!artists) return [];
-
-  return artists.map((a: { name: string }) => ({
-    name: a.name,
-  }));
-}
-
 export default async function ArtistPage({ params: paramsPromise }: { params: Promise<{ name: string }> }) {
     const supabase = getSupabaseAdmin();
     const params = await paramsPromise;
