@@ -1,13 +1,10 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { getSupabaseAdmin } from '@/lib/supabase/admin';
 
-
-const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
+    const supabase = getSupabaseAdmin();
     const { data, error } = await supabase
         .from('site_settings')
         .select('*')
@@ -20,6 +17,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
     const body = await req.json();
+    const supabase = getSupabaseAdmin();
     
     const { data, error } = await supabase
         .from('site_settings')
