@@ -1,17 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { slugify } from '@/lib/utils';
 
-
-const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
+    const supabase = getSupabaseAdmin();
     try {
         // We need artists with at least one artwork to show an image
-        // Supabase join syntax to get a single artwork for the image
         const { data, error } = await supabase
             .from('artists')
             .select(`
@@ -37,15 +33,12 @@ export async function GET() {
                 name: artist.name,
                 slug: artist.slug,
                 image_url: artist.image_url || firstArt?.image_url || null,
-                // Use the movement of the first artwork as a tag
                 primary_movement: firstArt?.movements?.name || 'Artist',
                 artwork_count: artist.artworks?.length || 0,
                 seo_title: artist.seo_title,
                 seo_description: artist.seo_description
             };
         }).filter((a: any) => a.artwork_count > 0);
-
-
 
         return NextResponse.json(artistsWithImages);
     } catch (error) {
@@ -55,6 +48,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+    const supabase = getSupabaseAdmin();
     try {
         const body = await req.json();
         

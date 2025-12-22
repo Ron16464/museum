@@ -1,9 +1,20 @@
 import OpenAI from "openai";
 import Anthropic from "@anthropic-ai/sdk";
 
-// Initialize Clients
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+// Lazy Client Getters
+function getOpenAI() {
+    if (!process.env.OPENAI_API_KEY) {
+        throw new Error("Missing OPENAI_API_KEY");
+    }
+    return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+}
+
+function getAnthropic() {
+    if (!process.env.ANTHROPIC_API_KEY) {
+        throw new Error("Missing ANTHROPIC_API_KEY");
+    }
+    return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+}
 
 export interface ArtworkAnalysis {
     artist: string;
@@ -36,6 +47,7 @@ const FALLBACK_ANALYSIS: ArtworkAnalysis = {
 
 export async function analyzeWithOpenAI(base64Image: string): Promise<ArtworkAnalysis> {
     try {
+        const openai = getOpenAI();
         const completion = await openai.chat.completions.create({
             model: "gpt-4o-mini",
             messages: [
@@ -60,6 +72,7 @@ export async function analyzeWithOpenAI(base64Image: string): Promise<ArtworkAna
 
 export async function analyzeWithClaude(base64Image: string): Promise<ArtworkAnalysis> {
     try {
+        const anthropic = getAnthropic();
         const msg = await anthropic.messages.create({
             model: "claude-haiku-4-5-20251001", // Switched to Haiku 4.5
             max_tokens: 1024,
@@ -90,6 +103,7 @@ export async function generateInfoWithOpenAI(subject: string, type: 'artist' | '
         : `Generate info for art movement "${subject}". Return JSON with: description (2 paragraphs), seo_title, seo_description.`;
 
     try {
+        const openai = getOpenAI();
         const completion = await openai.chat.completions.create({
             model: "gpt-4o-mini",
             messages: [{ role: "user", content: prompt }],
@@ -113,6 +127,7 @@ Input to tidy: "${rawInfo}"
 Return ONLY a valid JSON object with keys: title, artist, year, location, medium. Only include fields you are confident about.`;
 
     try {
+        const openai = getOpenAI();
         const completion = await openai.chat.completions.create({
             model: "gpt-4o-mini",
             messages: [{ role: "user", content: prompt }],

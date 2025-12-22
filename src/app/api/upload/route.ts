@@ -1,23 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import sharp from 'sharp';
-// import { GoogleGenerativeAI } from '@google/generative-ai';
-import { createClient } from '@supabase/supabase-js';
+import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { analyzeWithClaude, analyzeWithOpenAI } from '@/lib/ai-service';
 import { slugify } from '@/lib/utils';
 
-// Initialize Gemini
-// Initialize Gemini (Unused currently, but keeping dependency if needed later)
-// const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
-// const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
-
-// Initialize Supabase (Service Role key needed for database inserts if strict RLS, or Anon if policy allows)
-// Using Service Role for backend processing is safer to bypass RLS for ingestion.
-const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
+    const supabase = getSupabaseAdmin();
     console.log("Gemini Key Length:", process.env.GEMINI_API_KEY?.length);
     try {
         const formData = await req.formData();
