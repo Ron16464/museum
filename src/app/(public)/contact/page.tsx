@@ -1,6 +1,8 @@
 import { ContactForm } from "@/components/public/ContactForm";
 import { Mail, MapPin, Phone } from "lucide-react";
 
+export const dynamic = 'force-dynamic';
+
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-neutral-50">

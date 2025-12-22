@@ -5,6 +5,8 @@ import { LayoutDashboard, Upload, Settings, Palette, Users, Globe, LogOut } from
 import { getSupabaseBrowser } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
+export const dynamic = 'force-dynamic';
+
 export default function AdminLayout({
   children,
 }: {

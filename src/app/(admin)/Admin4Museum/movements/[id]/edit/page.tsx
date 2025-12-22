@@ -1,5 +1,6 @@
-
 import EditMovementPage from "./form";
+
+export const dynamic = 'force-dynamic';
 
 // Disable static generation for admin pages in export
 // Disable static generation for admin pages in export
