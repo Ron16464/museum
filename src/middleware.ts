@@ -18,24 +18,9 @@ export async function middleware(request: NextRequest) {
     supabaseKey,
     {
       cookies: {
-        // read cookie by name from the incoming request
-        get(name: string) {
-          const c = request.cookies.get(name)
-          return c ? c.value : undefined
-        },
-        // set a single cookie on the response
-        set(name: string, value: string, options?: any) {
-          res.cookies.set(name, value, options)
-        },
-        // delete a cookie on the response
-        delete(name: string) {
-          res.cookies.delete(name)
-        },
-        // return all cookies (array of objects) — some libs expect this
         getAll() {
           return request.cookies.getAll().map((c) => ({ name: c.name, value: c.value }))
         },
-        // set multiple cookies on the response
         setAll(cookiesToSet: Array<{ name: string; value: string; options?: any }>) {
           cookiesToSet.forEach(({ name, value, options }) => res.cookies.set(name, value, options))
         },
