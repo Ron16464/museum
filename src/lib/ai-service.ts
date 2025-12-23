@@ -45,6 +45,24 @@ const FALLBACK_ANALYSIS: ArtworkAnalysis = {
     image_alt: ''
 };
 
+function safeParseJson<T = any>(input: unknown): T | null {
+    if (!input) return null;
+    if (typeof input === 'object') return input as T;
+    if (typeof input === 'string') {
+        try {
+            return JSON.parse(input) as T;
+        } catch {
+            const cleaned = (input as string).replace(/```json/g, '').replace(/```/g, '').trim();
+            try {
+                return JSON.parse(cleaned) as T;
+            } catch {
+                return null;
+            }
+        }
+    }
+    return null;
+}
+
 export async function analyzeWithOpenAI(base64Image: string): Promise<ArtworkAnalysis> {
     try {
         const openai = getOpenAI();
@@ -54,7 +72,7 @@ export async function analyzeWithOpenAI(base64Image: string): Promise<ArtworkAna
                 {
                     role: "user",
                     content: [
-                        { type: "text", text: "Analyze this artwork. Return a JSON object with keys: artist, movement, year (number), description, provenance (historical if known), medium (e.g. Oil on canvas), dimensions (e.g. 50x70cm), location (current museum or gallery if known), seo_title (max 60 chars), seo_description (max 160 chars), image_alt." },
+                        { type: "text", text: "Analyze this artwork. Return a JSON object with keys: artist, movement, year (number), description, provenance (historical if known), medium (e.g. Oil on canvas), dimensions (e.g. 50x70cm), location (current museum or gallery if known), seo_title (max 60 chars), seo_description (max 160 chars), image_alt. Respond with ONLY the JSON." },
                         { type: "image_url", image_url: { url: `data:image/jpeg;base64,${base64Image}` } }
                     ]
                 }
@@ -62,8 +80,8 @@ export async function analyzeWithOpenAI(base64Image: string): Promise<ArtworkAna
             response_format: { type: "json_object" }
         });
 
-        const content = completion.choices[0].message.content;
-        return JSON.parse(content || '{}');
+        const raw = completion.choices[0].message.content;
+        return safeParseJson<ArtworkAnalysis>(raw) ?? FALLBACK_ANALYSIS;
     } catch (error) {
         console.error("OpenAI Analysis Failed:", error);
         return FALLBACK_ANALYSIS;
@@ -74,23 +92,22 @@ export async function analyzeWithClaude(base64Image: string): Promise<ArtworkAna
     try {
         const anthropic = getAnthropic();
         const msg = await anthropic.messages.create({
-            model: "claude-haiku-4-5-20251001", // Switched to Haiku 4.5
+            model: "claude-haiku-4-5-20251001",
             max_tokens: 1024,
             messages: [
                 {
                     role: "user",
                     content: [
                         { type: "image", source: { type: "base64", media_type: "image/jpeg", data: base64Image } },
-                        { type: "text", text: "Analyze this artwork. Return ONLY a valid JSON object with keys: artist, movement, year (integer or null), description, provenance (historical if known), medium (e.g. Oil on canvas), dimensions (e.g. 50x70cm), location (current museum or gallery if known), seo_title (max 60 chars), seo_description (max 160 chars), image_alt." }
+                        { type: "text", text: "Analyze this artwork. Return ONLY a valid JSON object with keys: artist, movement, year (integer or null), description, provenance (historical if known), medium (e.g. Oil on canvas), dimensions (e.g. 50x70cm), location (current museum or gallery if known), seo_title (max 60 chars), seo_description (max 160 chars), image_alt. Respond with ONLY the JSON." }
                     ]
                 }
             ]
         });
 
-        const text = (msg.content[0] as any).text;
-        // Clean markdown if present
-        const jsonStr = text.replace(/```json/g, '').replace(/```/g, '').trim();
-        return JSON.parse(jsonStr);
+        const first = Array.isArray(msg.content) ? msg.content[0] : msg.content;
+        const text = (first as any)?.text ?? (typeof first === 'string' ? first : null);
+        return safeParseJson<ArtworkAnalysis>(text) ?? FALLBACK_ANALYSIS;
     } catch (error) {
         console.error("Anthropic Analysis Failed:", error);
         return FALLBACK_ANALYSIS;
@@ -109,7 +126,8 @@ export async function generateInfoWithOpenAI(subject: string, type: 'artist' | '
             messages: [{ role: "user", content: prompt }],
             response_format: { type: "json_object" }
         });
-        return JSON.parse(completion.choices[0].message.content || '{}');
+        const raw = completion.choices[0].message.content;
+        return safeParseJson(raw) ?? {};
     } catch (error) {
         console.error("AI Generation Failed:", error);
         return {};
@@ -133,7 +151,8 @@ Return ONLY a valid JSON object with keys: title, artist, year, location, medium
             messages: [{ role: "user", content: prompt }],
             response_format: { type: "json_object" }
         });
-        return JSON.parse(completion.choices[0].message.content || '{}');
+        const raw = completion.choices[0].message.content;
+        return safeParseJson(raw) ?? {};
     } catch (error) {
         console.error("AI Tidy Failed:", error);
         return {};
